@@ -1,0 +1,1 @@
+# Assignment-Architectural-Analysis-AI-Assisted-Prototyping-and-Quality-Assurance
