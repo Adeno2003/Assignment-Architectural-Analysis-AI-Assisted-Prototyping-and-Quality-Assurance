@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NGINX Routing Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./logic.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>NGINX Routing Lab</h1>
+    <p>A browser simulation of two servers taking turns.</p>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="architecture">
+      <h2 id="architecture">Where does a request go?</h2>
+      <div class="diagram">
+        <div class="node">Client browser</div>
+        <div class="arrow">↓ HTTP request</div>
+        <div class="node proxy">NGINX reverse proxy</div>
+        <div class="arrow">↓ Chooses one upstream server</div>
+        <div class="backends">
+          <div class="node" id="server-a">Python backend A</div>
+          <div class="node" id="server-b">Python backend B</div>
+        </div>
+      </div>
+      <p class="note">The chosen backend returns a response through NGINX to the browser. A and B represent two copies of the same example application.</p>
+    </section>
+    <section class="panel" aria-labelledby="simulator">
+      <h2 id="simulator">Traffic simulator</h2>
+      <form id="batch" novalidate>
+        <label for="request-count">Requests to send (1–100)</label>
+        <input id="request-count" type="text" inputmode="numeric" value="10" autocomplete="off" aria-describedby="message">
+        <div class="actions">
+          <button id="send" type="submit">Send requests</button>
+          <button id="reset" class="secondary" type="button">Reset</button>
+        </div>
+      </form>
+      <p id="message" role="status">Ready to simulate requests.</p>
+      <div class="stats">
+        <div><strong id="total">0</strong><span>Total</span></div>
+        <div><strong id="a-count">0</strong><span>Backend A</span></div>
+        <div><strong id="b-count">0</strong><span>Backend B</span></div>
+      </div>
+      <div class="bar-label">Backend A <span id="a-percent">0%</span></div>
+      <div class="bar" aria-hidden="true"><div id="a-bar"></div></div>
+      <div class="bar-label">Backend B <span id="b-percent">0%</span></div>
+      <div class="bar" aria-hidden="true"><div id="b-bar"></div></div>
+      <h3>Last six requests</h3>
+      <p id="trail">No requests yet.</p>
+    </section>
+    <section class="panel" aria-labelledby="audit">
+      <h2 id="audit">Check the model</h2>
+      <p>NGINX can send requests to a group of servers called an <em>upstream</em>. Round-robin is its default balancing method. This example gives A and B equal weight, so each gets a turn.</p>
+      <p>The counters show choices made by JavaScript in this tab. Demonstrating network traffic, failures or response times would require running a proxy and actual backends.</p>
+      <a href="https://nginx.org/en/docs/http/load_balancing.html">Read the NGINX load-balancing guide</a>
+    </section>
+    <section class="panel" aria-labelledby="checks">
+      <h2 id="checks">Try these checks</h2>
+      <div id="checklist">
+        <label><input type="checkbox"> Send 10. Each backend should receive five.</label>
+        <label><input type="checkbox"> Send 1 twice. Watch the next turn change from A to B.</label>
+        <label><input type="checkbox"> Enter 101. The warning should leave the counters alone.</label>
+        <label><input type="checkbox"> Reset. Check the total and request history.</label>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
